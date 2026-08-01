@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosas que me gustan de Josefina</title>
+  <style>
+    :root {
+      --bg-color: #0b0f19;
+      --card-bg: rgba(30, 41, 59, 0.7);
+      --card-revealed: rgba(51, 65, 85, 0.85);
+      --accent: #f43f5e;
+      --accent-hover: #e11d48;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Fondo Estrellado Animado */
+    #stars-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .star {
+      position: absolute;
+      background-color: #ffffff;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle var(--duration) infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    header {
+      text-align: center;
+      max-width: 600px;
+      margin-bottom: 2rem;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-main);
+      text-shadow: 0 0 10px rgba(244, 63, 94, 0.4);
+    }
+
+    p.subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Counter */
+    .counter-container {
+      margin: 1.5rem 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.1);
+      padding: 0.5rem 1.5rem;
+      border-radius: 20px;
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      backdrop-filter: blur(5px);
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
+    }
+
+    button:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    button.secondary {
+      background-color: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--text-muted);
+      color: var(--text-muted);
+      box-shadow: none;
+      backdrop-filter: blur(5px);
+    }
+
+    button.secondary:hover {
+      background-color: var(--card-bg);
+      color: var(--text-main);
+      border-color: var(--text-main);
+    }
+
+    /* Highlight display box */
+    .featured-box {
+      background-color: var(--card-bg);
+      border: 2px dashed var(--accent);
+      border-radius: 12px;
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 600px;
+      text-align: center;
+      margin-bottom: 2.5rem;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      line-height: 1.5;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Grid layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      width: 100%;
+      max-width: 1100px;
+      z-index: 1;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 8px;
+      padding: 1.2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(6px);
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .card.revealed {
+      background-color: var(--card-revealed);
+      border-color: rgba(244, 63, 94, 0.5);
+    }
+
+    .card-num {
+      background: rgba(11, 15, 25, 0.8);
+      color: var(--accent);
+      font-weight: bold;
+      font-size: 0.85rem;
+      min-width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    .card-text {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+      flex-grow: 1;
+    }
+
+    .card.revealed .card-text {
+      color: var(--text-main);
+    }
+
+    .hidden-text {
+      filter: blur(4px);
+      opacity: 0.5;
+    }
+
+    /* Botón flotante de música */
+    .music-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: white;
+      border: none;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(244, 63, 94, 0.5);
+      z-index: 100;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio apuntando al archivo mp3 -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="Dave - Raindance (ft. Tems) [SOJpE1KMUbo].mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-btn" id="music-toggle" title="Reproducir/Pausar música">🎵</button>
+
+  <!-- Fondo Estrellado -->
+  <div id="stars-container"></div>
+
+  <header>
+    <h1>Cosas que me gustan de Josefina</h1>
+    <p class="subtitle">toca uno de los 2 botones para descubrirlo y toca el simbolo de musica para escuchar la cancion</p>
+    
+    <div class="counter-container">
+      Descubiertas: <span id="counter">0</span> / 28
+    </div>
+
+    <div class="controls">
+      <button id="btn-next">¡Descubrir una razón!</button>
+      <button id="btn-all" class="secondary">Mostrar todas</button>
+    </div>
+  </header>
+
+  <div class="featured-box" id="featured">
+    Apretá el botón para empezar a descubrir...
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <script>
+    const audio = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    let musicStarted = false;
+
+    function startMusic() {
+      if (!musicStarted) {
+        audio.currentTime = 55; // Comienza exactamente en el segundo 55
+        audio.play().then(() => {
+          musicStarted = true;
+          musicBtn.innerText = '⏸️';
+        }).catch(err => console.log("Se requiere interacción para reproducir"));
+      }
+    }
+
+    function toggleMusic() {
+      if (audio.paused) {
+        if (!musicStarted) {
+          audio.currentTime = 55;
+          musicStarted = true;
+        }
+        audio.play();
+        musicBtn.innerText = '⏸️';
+      } else {
+        audio.pause();
+        musicBtn.innerText = '🎵';
+      }
+    }
+
+    musicBtn.addEventListener('click', toggleMusic);
+
+    // Generador de cielo estrellado
+    const starsContainer = document.getElementById('stars-container');
+    const totalStars = 120;
+
+    for (let i = 0; i < totalStars; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      
+      const size = Math.random() * 3 + 1;
+      star.style.width = `${size}px`;
+      star.style.height = `${size}px`;
+      
+      star.style.top = `${Math.random() * 100}%`;
+      star.style.left = `${Math.random() * 100}%`;
+      
+      const duration = Math.random() * 3 + 2; 
+      star.style.setProperty('--duration', `${duration}s`);
+      star.style.animationDelay = `${Math.random() * 3}s`;
+      
+      starsContainer.appendChild(star);
+    }
+
+    const razones = [
+      "Cómo te reís.",
+      "Tu voz tan linda.",
+      "Tus ojos hermosos.",
+      "Tu sonrisa increíble.",
+      "Tu locura hermosa.",
+      "Tus ganas de pelearme siempre.",
+      "Cuando me decís en broma que tengo a otra.",
+      "Cuando me decís 'te amo' sabiendo lo mucho que te cuesta expresarlo.",
+      "Cuando decís boludeces y me hacés reír.",
+      "Cuando armás planes tan lindos.",
+      "Cuando me invitás a jugar.",
+      "Cuando me incluís en tus planes futuros.",
+      "Cuando decís lo mucho que querés verme.",
+      "La forma en que me hacés sentir amado.",
+      "Cómo me sacás sonrisas sin hacer ningún esfuerzo.",
+      "Cuando me decís caprichoso.",
+      "Cuando me decís que soy tu niño.",
+      "Cuando me decís que soy tu hombre.",
+      "Cuando en llamada estás distraída y te ves muy linda.",
+      "Lo fuerte que sos para enfrentar las cosas.",
+      "Lo trabajadora y dedicada que sos.",
+      "Lo dormilona que sos.",
+      "Tus stickers tan randoms que mandás al chat.",
+      "Tu forma de ser tan auténtica.",
+      "La seguridad que me genera estar a tu lado.",
+      "La lealtad que me demostrás todos los días.",
+      "La confianza enorme que me das.",
+      "Que seas vos misma, tal y como sos ❤️"
+    ];
+
+    const grid = document.getElementById('grid');
+    const featured = document.getElementById('featured');
+    const counterEl = document.getElementById('counter');
+    const btnNext = document.getElementById('btn-next');
+    const btnAll = document.getElementById('btn-all');
+
+    let revealedCount = 0;
+
+    // Generar las tarjetas en el DOM
+    razones.forEach((texto, i) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.id = `card-${i}`;
+
+      card.innerHTML = `
+        <div class="card-num">${i + 1}</div>
+        <div class="card-text hidden-text" id="text-${i}">???</div>
+      `;
+
+      card.addEventListener('click', () => revealReason(i));
+      grid.appendChild(card);
+    });
+
+    function revealReason(index) {
+      const card = document.getElementById(`card-${index}`);
+      const textEl = document.getElementById(`text-${index}`);
+
+      if (!card.classList.contains('revealed')) {
+        card.classList.add('revealed');
+        textEl.classList.remove('hidden-text');
+        textEl.innerText = razones[index];
+        revealedCount++;
+        counterEl.innerText = revealedCount;
+      }
+
+      featured.style.opacity = '0';
+      setTimeout(() => {
+        featured.innerHTML = `<strong>#${index + 1}:</strong> "${razones[index]}"`;
+        featured.style.opacity = '1';
+      }, 150);
+    }
+
+    btnNext.addEventListener('click', () => {
+      const unrevealedIndex = razones.findIndex((_, i) => {
+        return !document.getElementById(`card-${i}`).classList.contains('revealed');
+      });
+
+      if (unrevealedIndex !== -1) {
+        revealReason(unrevealedIndex);
+        document.getElementById(`card-${unrevealedIndex}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        featured.innerHTML = "<strong>ya es todo wey</strong>";
+      }
+    });
+
+    btnAll.addEventListener('click', () => {
+      razones.forEach((_, i) => revealReason(i));
+      featured.innerHTML = "<strong>ya es todo wey</strong>";
+    });
+  </script>
+</body>
+</html>
